@@ -1,4 +1,4 @@
-import { Hono, Context, Next } from 'hono';
+import { Hono, Context } from 'hono';
 import { createApiProxyRoute } from '../shared/types/api-proxy-hono';
 import { serveFaviconHono } from '../shared/types/favicon';
 import { applySecurityHeaders } from '../shared/types/security';
@@ -427,7 +427,6 @@ function getFeatures(plan: string): string[] {
 // Get family plan for a user (parent or child)
 app.get('/family/:userId', async (c) => {
   const userId = c.req.param('userId');
-  const auth = await getAuthUser(c);
 
   try {
     // Check if user is a parent with family plan
