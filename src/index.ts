@@ -1,4 +1,4 @@
-import { Hono, Context, Next } from 'hono';
+import { Hono, Context } from 'hono';
 import { createApiProxyRoute } from '../shared/types/api-proxy-hono';
 import { serveFaviconHono } from '../shared/types/favicon';
 import { applySecurityHeaders } from '../shared/types/security';
