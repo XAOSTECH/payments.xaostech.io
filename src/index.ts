@@ -427,7 +427,7 @@ function getFeatures(plan: string): string[] {
 // Get family plan for a user (parent or child)
 app.get('/family/:userId', async (c) => {
   const userId = c.req.param('userId');
-  const auth = await getAuthUser(c);
+  await getAuthUser(c);
 
   try {
     // Check if user is a parent with family plan
